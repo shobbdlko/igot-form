@@ -19,45 +19,47 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700&display=swap" rel="stylesheet">
 
   <style>
-/* 1. Independent Video Player Box */
+.yt-detached-player,
+.yt-detached-player *,
+.yt-detached-playlist,
+.yt-detached-playlist * {
+  box-sizing: border-box;
+}
+
 .yt-detached-player {
   position: relative;
   width: 100%;
+  max-width: 100%;
   aspect-ratio: 16 / 9;
-  background: #000;
-  border-radius: 14px;
+  border-radius: 12px;
   overflow: hidden;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  background: #020617;
 }
 
-.yt-detached-player #ytMainPlayer {
-  width: 100%;
-  height: 100%;
+.yt-detached-player iframe,
+#ytMainPlayer {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
   border: 0;
 }
 
 .yt-mini-sound-btn {
   position: absolute;
-  top: 12px;
-  right: 12px;
+  right: 10px;
+  bottom: 10px;
   z-index: 10;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(15, 23, 42, 0.85);
+  color: #f8fafc;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(15, 23, 42, 0.8);
-  color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  backdrop-filter: blur(8px);
   cursor: pointer;
-  transition: transform 0.2s ease, background 0.2s ease;
-}
-
-.yt-mini-sound-btn:hover {
-  background: #4f46e5;
-  transform: scale(1.1);
 }
 
 .yt-mini-sound-btn svg {
@@ -65,97 +67,14 @@
   height: 16px;
 }
 
-/* 2. Independent Playlist Box */
 .yt-detached-playlist {
   width: 100%;
-  background: rgba(15, 23, 42, 0.92);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 14px;
-  padding: 12px;
-  font-family: system-ui, -apple-system, sans-serif;
-  color: #f8fafc;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
-}
-
-.yt-pl-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-bottom: 10px;
-  margin-bottom: 10px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  font-size: 13px;
-  font-weight: 600;
-  color: #cbd5e1;
-}
-
-.yt-pl-scroll {
-  max-height: 300px;
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.yt-pl-card {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 8px 10px;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid transparent;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.yt-pl-card:hover {
-  background: rgba(255, 255, 255, 0.09);
-}
-
-.yt-pl-card.active {
-  background: rgba(79, 70, 229, 0.24);
-  border-color: rgba(99, 102, 241, 0.55);
-}
-
-.yt-pl-thumb {
-  width: 72px;
-  height: 42px;
-  border-radius: 6px;
-  object-fit: cover;
-  flex-shrink: 0;
-  background: #1e293b;
-}
-
-.yt-pl-meta {
-  flex: 1;
+  max-width: 100%;
   min-width: 0;
 }
 
-.yt-pl-title {
-  font-size: 13.5px;
-  font-weight: 600;
-  color: #f1f5f9;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.yt-pl-card.active .yt-pl-title {
-  color: #a5b4fc;
-}
-
-.yt-pl-sub {
-  font-size: 11.5px;
-  color: #94a3b8;
-  margin-top: 2px;
-}
-
-.yt-pl-badge {
-  font-size: 11px;
-  font-weight: 600;
-  color: #818cf8;
-  flex-shrink: 0;
+.yt-pl-card {
+  min-width: 0;
 }
    body { font-family: 'Inter', sans-serif; background-color: #0b1120; color: #e2e8f0; }
     .brand-font { font-family: 'Orbitron', sans-serif; }
@@ -518,36 +437,41 @@
   <main class="flex-1 max-w-7xl w-full mx-auto px-6 py-6 space-y-6">
 
 <!-- Software & Forms Section -->
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 no-print">
-      <div class="glass-card rounded-xl p-5">
-        <h3 class="text-sm font-semibold text-slate-200 mb-4">Video Player</h3>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 no-print">
-          <div class="yt-detached-player">
-  <div id="ytMainPlayer"></div>
-  <button id="ytDetachedSoundBtn" class="yt-mini-sound-btn" onclick="toggleDetachedSound()" title="Mute / Unmute">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
-      <line x1="23" y1="9" x2="17" y2="15"></line>
-      <line x1="17" y1="9" x2="23" y2="15"></line>
-    </svg>
-  </button>
-</div>
-        </div>
-      </div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 no-print">
+  <!-- Video Player Card -->
+  <div class="glass-card rounded-xl p-5 min-w-0">
+    <h3 class="text-sm font-semibold text-slate-200 mb-4">Video Player</h3>
 
-      <!-- Forms Section -->
-      <div class="glass-card rounded-xl p-6">
-        <h3 class="text-sm font-semibold text-slate-200 mb-4">Playlists</h3>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 no-print">
-      <div class="yt-detached-playlist">
-  <div class="yt-pl-header">
-    <span>Song Playlist</span>
-    <span id="ytPlCount">0 Tracks</span>
+    <div class="yt-detached-player">
+      <div id="ytMainPlayer"></div>
+      <button
+        id="ytDetachedSoundBtn"
+        class="yt-mini-sound-btn"
+        onclick="toggleDetachedSound()"
+        title="Mute / Unmute"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+      </button>
+    </div>
   </div>
-  <div id="ytDetachedList" class="yt-pl-scroll"></div>
-</div>    
-        </div>
+
+  <!-- Playlists Card -->
+  <div class="glass-card rounded-xl p-6 min-w-0">
+    <h3 class="text-sm font-semibold text-slate-200 mb-4">Playlists</h3>
+
+    <div class="yt-detached-playlist">
+      <div class="yt-pl-header">
+        <span>Song Playlist</span>
+        <span id="ytPlCount">0 Tracks</span>
       </div>
+      <div id="ytDetachedList" class="yt-pl-scroll"></div>
+    </div>
+  </div>
+</div>
     </div>
        <!-- Filters -->
     <div class="glass-card rounded-xl p-5 no-print">
