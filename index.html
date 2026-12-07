@@ -19,11 +19,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700&display=swap" rel="stylesheet">
 
   <style>
-/* Compact YouTube Autoplay Box */
-.yt-video-box {
+/* 1. Independent Video Player Box */
+.yt-detached-player {
   position: relative;
   width: 100%;
-  max-width: 800px; /* Zaroorat ke hisab se change ya hata sakte hain */
   aspect-ratio: 16 / 9;
   background: #000;
   border-radius: 14px;
@@ -31,56 +30,134 @@
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
 }
 
-.yt-video-box #ytPlayer {
+.yt-detached-player #ytMainPlayer {
   width: 100%;
   height: 100%;
   border: 0;
 }
 
-#ytSoundBtn {
+.yt-mini-sound-btn {
   position: absolute;
-  top: 14px;
-  right: 14px;
+  top: 12px;
+  right: 12px;
   z-index: 10;
-  width: 38px;
-  height: 38px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(15, 23, 42, 0.78);
-  color: #ffffff;
+  background: rgba(15, 23, 42, 0.8);
+  color: #fff;
   border: 1px solid rgba(255, 255, 255, 0.25);
   backdrop-filter: blur(8px);
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
-  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease;
+  transition: transform 0.2s ease, background 0.2s ease;
 }
 
-#ytSoundBtn:hover {
+.yt-mini-sound-btn:hover {
   background: #4f46e5;
-  transform: scale(1.12);
+  transform: scale(1.1);
 }
 
-#ytSoundBtn:active {
-  transform: scale(0.92);
+.yt-mini-sound-btn svg {
+  width: 16px;
+  height: 16px;
 }
 
-#ytSoundBtn svg {
-  width: 18px;
-  height: 18px;
+/* 2. Independent Playlist Box */
+.yt-detached-playlist {
+  width: 100%;
+  background: rgba(15, 23, 42, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  padding: 12px;
+  font-family: system-ui, -apple-system, sans-serif;
+  color: #f8fafc;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
 }
 
-.yt-pulse-ring {
-  animation: ytPulse 2s infinite;
+.yt-pl-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 13px;
+  font-weight: 600;
+  color: #cbd5e1;
 }
 
-@keyframes ytPulse {
-  0% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.75); }
-  70% { box-shadow: 0 0 0 9px rgba(99, 102, 241, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0); }
+.yt-pl-scroll {
+  max-height: 300px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
-    body { font-family: 'Inter', sans-serif; background-color: #0b1120; color: #e2e8f0; }
+
+.yt-pl-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.yt-pl-card:hover {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.yt-pl-card.active {
+  background: rgba(79, 70, 229, 0.24);
+  border-color: rgba(99, 102, 241, 0.55);
+}
+
+.yt-pl-thumb {
+  width: 72px;
+  height: 42px;
+  border-radius: 6px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: #1e293b;
+}
+
+.yt-pl-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.yt-pl-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #f1f5f9;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.yt-pl-card.active .yt-pl-title {
+  color: #a5b4fc;
+}
+
+.yt-pl-sub {
+  font-size: 11.5px;
+  color: #94a3b8;
+  margin-top: 2px;
+}
+
+.yt-pl-badge {
+  font-size: 11px;
+  font-weight: 600;
+  color: #818cf8;
+  flex-shrink: 0;
+}
+   body { font-family: 'Inter', sans-serif; background-color: #0b1120; color: #e2e8f0; }
     .brand-font { font-family: 'Orbitron', sans-serif; }
     .glass-card {
       background: rgba(15, 23, 42, 0.88);
@@ -445,16 +522,16 @@
       <div class="glass-card rounded-xl p-5">
         <h3 class="text-sm font-semibold text-slate-200 mb-4">Video Player</h3>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 no-print">
-          <div class="yt-video-box">
-  <div id="ytPlayer"></div>
-  <button id="ytSoundBtn" class="yt-pulse-ring" onclick="toggleYtSound()" title="Unmute" aria-label="Toggle Sound">
+          <div class="yt-detached-player">
+  <div id="ytMainPlayer"></div>
+  <button id="ytDetachedSoundBtn" class="yt-mini-sound-btn" onclick="toggleDetachedSound()" title="Mute / Unmute">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
       <line x1="23" y1="9" x2="17" y2="15"></line>
       <line x1="17" y1="9" x2="23" y2="15"></line>
     </svg>
   </button>
-          </div>
+</div>
         </div>
       </div>
 
@@ -462,7 +539,13 @@
       <div class="glass-card rounded-xl p-6">
         <h3 class="text-sm font-semibold text-slate-200 mb-4">Playlists</h3>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 no-print">
-          
+      <div class="yt-detached-playlist">
+  <div class="yt-pl-header">
+    <span>Song Playlist</span>
+    <span id="ytPlCount">0 Tracks</span>
+  </div>
+  <div id="ytDetachedList" class="yt-pl-scroll"></div>
+</div>    
         </div>
       </div>
     </div>
@@ -1723,47 +1806,102 @@ marqueeEl.textContent = `(${formatDisplayDate(latestDate)}): ${latestCourse}`;
   </script>
   <script src="https://www.youtube.com/iframe_api"></script>
 <script>
-  let ytPlayerInstance;
-  const ytSoundBtn = document.getElementById("ytSoundBtn");
+  const detachedSongs = [
+    {
+      id: "aujAqTXt4iA",
+      title: "Featured Track 1",
+      artist: "Rising Star Vocal Studio"
+    },
+    {
+      id: "aqz-KE-bpKQ",
+      title: "Acoustic & Studio Cover 2",
+      artist: "Live Session"
+    },
+    {
+      id: "LXb3EKWsInQ",
+      title: "Romantic Melody Cover 3",
+      artist: "Vocal Cover"
+    }
+  ];
 
-  const ytMutedSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"></path><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>`;
-  const ytUnmutedSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"></path><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>`;
+  let detachedPlayer;
+  let activeTrackIndex = 0;
+
+  const listContainer = document.getElementById("ytDetachedList");
+  const countLabel = document.getElementById("ytPlCount");
+  const soundToggleBtn = document.getElementById("ytDetachedSoundBtn");
+
+  const iconMuted = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"></path><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>`;
+  const iconUnmuted = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"></path><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>`;
+
+  function renderDetachedPlaylist() {
+    countLabel.textContent = `${detachedSongs.length} Tracks`;
+    listContainer.innerHTML = detachedSongs.map((song, i) => {
+      const isPlaying = i === activeTrackIndex;
+      return `
+        <div class="yt-pl-card ${isPlaying ? 'active' : ''}" onclick="selectDetachedSong(${i})">
+          <img class="yt-pl-thumb" src="https://img.youtube.com/vi/${song.id}/default.jpg" alt="${song.title}" loading="lazy" />
+          <div class="yt-pl-meta">
+            <div class="yt-pl-title">${i + 1}. ${song.title}</div>
+            <div class="yt-pl-sub">${song.artist}</div>
+          </div>
+          <span class="yt-pl-badge">${isPlaying ? '▶ Playing' : 'Play'}</span>
+        </div>
+      `;
+    }).join("");
+  }
 
   function onYouTubeIframeAPIReady() {
-    ytPlayerInstance = new YT.Player("ytPlayer", {
-      videoId: "2e4QcK9ap2s",
+    detachedPlayer = new YT.Player("ytMainPlayer", {
+      videoId: detachedSongs[0].id,
       playerVars: {
         autoplay: 1,
         mute: 1,
         playsinline: 1,
-        rel: 0,
-        loop: 1,
-        playlist: "2e4QcK9ap2s"
+        rel: 0
       },
       events: {
         onReady: (e) => {
           e.target.mute();
           e.target.playVideo();
+        },
+        onStateChange: (e) => {
+          if (e.data === 0) {
+            const next = (activeTrackIndex + 1) % detachedSongs.length;
+            selectDetachedSong(next, true);
+          }
         }
       }
     });
   }
 
-  function toggleYtSound() {
-    if (!ytPlayerInstance || typeof ytPlayerInstance.isMuted !== "function") return;
-    if (ytPlayerInstance.isMuted()) {
-      ytPlayerInstance.unMute();
-      ytPlayerInstance.setVolume(100);
-      ytSoundBtn.innerHTML = ytUnmutedSvg;
-      ytSoundBtn.title = "Mute";
-      ytSoundBtn.classList.remove("yt-pulse-ring");
-    } else {
-      ytPlayerInstance.mute();
-      ytSoundBtn.innerHTML = ytMutedSvg;
-      ytSoundBtn.title = "Unmute";
-      ytSoundBtn.classList.add("yt-pulse-ring");
+  function selectDetachedSong(index, autoAdvance = false) {
+    activeTrackIndex = index;
+    renderDetachedPlaylist();
+
+    if (detachedPlayer && typeof detachedPlayer.loadVideoById === "function") {
+      detachedPlayer.loadVideoById(detachedSongs[index].id);
+      if (!autoAdvance && detachedPlayer.isMuted()) {
+        detachedPlayer.unMute();
+        detachedPlayer.setVolume(100);
+        soundToggleBtn.innerHTML = iconUnmuted;
+      }
     }
   }
-    </script>
+
+  function toggleDetachedSound() {
+    if (!detachedPlayer || typeof detachedPlayer.isMuted !== "function") return;
+    if (detachedPlayer.isMuted()) {
+      detachedPlayer.unMute();
+      detachedPlayer.setVolume(100);
+      soundToggleBtn.innerHTML = iconUnmuted;
+    } else {
+      detachedPlayer.mute();
+      soundToggleBtn.innerHTML = iconMuted;
+    }
+  }
+
+  renderDetachedPlaylist();
+</script>
 </body>
 </html>
