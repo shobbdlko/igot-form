@@ -20,17 +20,9 @@
 
   <style>
 /* 1. Independent Video Player Box */
-.yt-detached-player,
-.yt-detached-player *,
-.yt-detached-playlist,
-.yt-detached-playlist * {
-  box-sizing: border-box;
-}
-
 .yt-detached-player {
   position: relative;
   width: 100%;
-  max-width: 100%;
   aspect-ratio: 16 / 9;
   background: #000;
   border-radius: 14px;
@@ -38,23 +30,44 @@
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
 }
 
-.yt-detached-player #ytMainPlayer,
-.yt-detached-player iframe {
-  position: absolute;
-  inset: 0;
-  width: 100% !important;
-  height: 100% !important;
+.yt-detached-player #ytMainPlayer {
+  width: 100%;
+  height: 100%;
   border: 0;
+}
+
+.yt-mini-sound-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 10;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 23, 42, 0.8);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.yt-mini-sound-btn:hover {
+  background: #4f46e5;
+  transform: scale(1.1);
+}
+
+.yt-mini-sound-btn svg {
+  width: 16px;
+  height: 16px;
 }
 
 /* 2. Independent Playlist Box */
 .yt-detached-playlist {
   width: 100%;
-  max-width: 100%;
-  min-width: 0;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
   background: rgba(15, 23, 42, 0.92);
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 14px;
@@ -64,8 +77,19 @@
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
 }
 
+.yt-pl-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 13px;
+  font-weight: 600;
+  color: #cbd5e1;
+}
+
 .yt-pl-scroll {
-  flex: 1;
   max-height: 300px;
   overflow-y: auto;
   display: flex;
@@ -74,7 +98,64 @@
 }
 
 .yt-pl-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.yt-pl-card:hover {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.yt-pl-card.active {
+  background: rgba(79, 70, 229, 0.24);
+  border-color: rgba(99, 102, 241, 0.55);
+}
+
+.yt-pl-thumb {
+  width: 72px;
+  height: 42px;
+  border-radius: 6px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: #1e293b;
+}
+
+.yt-pl-meta {
+  flex: 1;
   min-width: 0;
+}
+
+.yt-pl-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #f1f5f9;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.yt-pl-card.active .yt-pl-title {
+  color: #a5b4fc;
+}
+
+.yt-pl-sub {
+  font-size: 11.5px;
+  color: #94a3b8;
+  margin-top: 2px;
+}
+
+.yt-pl-badge {
+  font-size: 11px;
+  font-weight: 600;
+  color: #818cf8;
+  flex-shrink: 0;
 }
    body { font-family: 'Inter', sans-serif; background-color: #0b1120; color: #e2e8f0; }
     .brand-font { font-family: 'Orbitron', sans-serif; }
@@ -434,28 +515,135 @@
   </header>
 
   <!-- Main Content -->
- <main class="flex-1 max-w-7xl w-full mx-auto px-6 py-6 space-y-6">
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch no-print">
-      <div class="glass-card rounded-xl p-5 min-w-0 h-full flex flex-col justify-center">
-        <div class="yt-detached-player">
-          <div id="ytMainPlayer"></div>
-          <button id="ytDetachedSoundBtn" class="yt-mini-sound-btn" onclick="toggleDetachedSound()" title="Mute / Unmute">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
-              <line x1="23" y1="9" x2="17" y2="15"></line>
-              <line x1="17" y1="9" x2="23" y2="15"></line>
-            </svg>
-          </button>
+     <!-- Software & Forms Section -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 no-print">
+      <div class="glass-card rounded-xl p-5">
+        <h3 class="text-sm font-semibold text-slate-200 mb-4">Important Softwares</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 no-print">
+          <div>
+            <a href="https://get.adobe.com/reader/"
+               target="_blank"
+               rel="noopener noreferrer"
+               onclick="triggerToolDownloadFeedback(this)"
+               class="rahul-tool-btn"
+               title="Open Adobe Reader">
+              <svg class="dl-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span class="tool-btn-label">ADOBE READER</span>
+            </a>
+          </div>
+
+          <div>
+            <a href="https://www.office.com/"
+               target="_blank"
+               rel="noopener noreferrer"
+               onclick="triggerToolDownloadFeedback(this)"
+               class="rahul-tool-btn"
+               title="Open Microsoft Office">
+              <svg class="dl-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span class="tool-btn-label">MICROSOFT OFFICE</span>
+            </a>
+          </div>
+
+             <div>
+            <a href="https://www.office.com/"
+               target="_blank"
+               rel="noopener noreferrer"
+               onclick="triggerToolDownloadFeedback(this)"
+               class="rahul-tool-btn"
+               title="Open Microsoft Office">
+              <svg class="dl-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span class="tool-btn-label">MICROSOFT OFFICE</span>
+            </a>
+          </div>
+ <div>
+            <a href="https://get.adobe.com/reader/"
+               target="_blank"
+               rel="noopener noreferrer"
+               onclick="triggerToolDownloadFeedback(this)"
+               class="rahul-tool-btn"
+               title="Open Adobe Reader">
+              <svg class="dl-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span class="tool-btn-label">ADOBE READER</span>
+            </a>
+          </div>
+
+
         </div>
       </div>
 
-      <div class="glass-card rounded-xl p-5 min-w-0 h-full">
-        <div class="yt-detached-playlist">
-          <div class="yt-pl-header">
-            <span>Song Playlist</span>
-            <span id="ytPlCount">0 Tracks</span>
+      <!-- Forms Section -->
+      <div class="glass-card rounded-xl p-6">
+        <h3 class="text-sm font-semibold text-slate-200 mb-4">Important Forms</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 no-print">
+          <div>
+            <a href="javascript:void(0)"
+               data-pdf-url="./gd.pdf"
+               data-doc-title="EL FORM - Preview"
+               onclick="openPdfPreviewModal(this)"
+               class="rahul-tool-btn"
+               title="Preview & Print EL Form">
+              <span class="tool-btn-label">EL FORM</span>
+            </a>
           </div>
-          <div id="ytDetachedList" class="yt-pl-scroll"></div>
+
+          <div>
+            <a href="javascript:void(0)"
+               data-pdf-url="./gd.pdf"
+               data-doc-title="EL FORM - Preview"
+               onclick="openPdfPreviewModal(this)"
+               class="rahul-tool-btn"
+               title="Preview & Print EL Form">
+              <span class="tool-btn-label">EL FORM</span>
+            </a>
+          </div>
+
+          <div>
+            <a href="javascript:void(0)"
+               data-pdf-url="./gd.pdf"
+               data-doc-title="EL FORM - Preview"
+               onclick="openPdfPreviewModal(this)"
+               class="rahul-tool-btn"
+               title="Preview & Print EL Form">
+              <span class="tool-btn-label">EL FORM</span>
+            </a>
+          </div>
+
+          <div>
+            <a href="javascript:void(0)"
+               data-pdf-url="./gd.pdf"
+               data-doc-title="EL FORM - Preview"
+               onclick="openPdfPreviewModal(this)"
+               class="rahul-tool-btn"
+               title="Preview & Print EL Form">
+              <span class="tool-btn-label">EL FORM</span>
+            </a>
+          </div>
+          <div>
+            <a href="javascript:void(0)"
+               data-pdf-url="./gd.pdf"
+               data-doc-title="EL FORM - Preview"
+               onclick="openPdfPreviewModal(this)"
+               class="rahul-tool-btn"
+               title="Preview & Print EL Form">
+              <span class="tool-btn-label">EL FORM</span>
+            </a>
+          </div>
         </div>
       </div>
     </div>
